@@ -35,7 +35,6 @@ class _CalculatorAppState extends State<CalculatorApp> {
         if (display.isNotEmpty && operator.isNotEmpty) {
           num2 = double.tryParse(display) ?? 0;
           double result = 0;
-
           switch (operator) {
             case "+":
               result = num1 + num2;
@@ -50,7 +49,6 @@ class _CalculatorAppState extends State<CalculatorApp> {
               result = num2 != 0 ? num1 / num2 : 0;
               break;
           }
-
           display = result.toString();
           operator = "";
         }
@@ -76,7 +74,7 @@ class _CalculatorAppState extends State<CalculatorApp> {
         Expanded(child: Container(padding: EdgeInsets.all(10),
         alignment: Alignment.bottomRight,
         child: Text(display,style: TextStyle(fontSize: 40,fontWeight: FontWeight.bold,color: Colors.black),),),),
-        Row(children: [buildButton("AC"),buildButton("%"),buildButton("00"),
+        Row(children: [buildButton("AC"),buildButton("%"),buildButton("C"),
           buildButton("/"),],),
         Row(children: [buildButton("7"),buildButton("8"),buildButton("9"),
           buildButton("+"),],),
@@ -84,9 +82,10 @@ class _CalculatorAppState extends State<CalculatorApp> {
           buildButton("-"),],),
         Row(children: [buildButton("1"),buildButton("2"),buildButton("3"),
           buildButton("*"),],),
-        Row(children: [buildButton("0"),buildButton("C"),buildButton("="),
-          buildButton("/"),],),
+        Row(children: [buildButton("00"),buildButton("0"),buildButton("\."),
+          buildButton("="),],),
       ],),
     ),);
   }
+
 }
